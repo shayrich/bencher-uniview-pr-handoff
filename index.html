@@ -15,29 +15,6 @@ nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}nav a{font-size:14px;te
 .quiet:hover{background:var(--soft)}
 .major{margin-top:30px;scroll-margin-top:12px}
 .intro{color:var(--muted);margin:5px 0 0;font-size:15px}
-.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 14px}
-.roles{display:inline-flex;border:1px solid var(--line);border-radius:6px;padding:3px;gap:2px}
-.roles button{border:0;border-radius:3px;background:transparent;padding:5px 14px;font-size:14px;line-height:1.5}
-.roles button:hover{background:var(--soft)}
-.roles button[aria-pressed=true]{background:#2b3949;color:#fff}
-.count{font-size:13px;color:var(--muted)}.axis{list-style:none;padding:0;margin:0}
-.stage{position:relative;display:grid;grid-template-columns:minmax(225px,.78fr) minmax(0,1.58fr);gap:35px;padding:18px 0 19px 46px;scroll-margin-top:10px}
-.stage:before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:2px solid #c5d1df}
-.stage.is-first:before{top:29px}.stage.is-last:before{bottom:auto;height:29px}
-.stage+.stage .stage-head,.stage+.stage .branches{border-top:1px solid var(--line);padding-top:14px;margin-top:-14px}
-.stage-num{position:absolute;top:18px;left:0;width:30px;height:30px;display:grid;place-items:center;border:1px solid #a7b7c9;background:#fff;color:#314e6d;border-radius:50%;font:550 12px ui-monospace,SFMono-Regular,Consolas,monospace}
-.stage-head h3{font-size:18px;font-weight:630;line-height:1.55;margin:0 0 4px}
-.stage-head .handoff{font-size:13px;line-height:1.7;color:var(--muted)}
-.handoff strong{font-weight:550;color:#414b55;margin-right:5px}
-.branches{min-width:0}.branch{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:10px;padding:4px 0 5px 17px;font-size:15px;line-height:1.65}
-.branch:before,.branch:after{content:"";position:absolute;left:0}
-.branch:before{top:0;bottom:0;border-left:1px solid #b8c6d3}
-.branch:first-child:before{top:17px}.branch:last-child:before{bottom:auto;height:17px}.branch:only-child:before{display:none}
-.branch:after{top:17px;width:12px;border-top:1px solid #b8c6d3}
-.branch-name{font-size:14px;line-height:1.75;font-weight:620;color:#3f5267;white-space:nowrap}
-.note{margin-top:4px}
-.note summary{display:list-item;width:fit-content;color:var(--blue);font-size:13px}
-.note p{margin-top:5px;font-size:14px;color:var(--muted)}
 .major+.major{border-top:1px solid var(--line);padding-top:24px}
 .projects{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
 .project{min-width:0}.project:first-child{padding-right:26px}.project+.project{padding-left:26px;border-left:1px solid var(--line)}
@@ -62,11 +39,6 @@ figcaption{font-size:14px;margin-bottom:5px;line-height:1.6;color:var(--muted)}f
 footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 @media(max-width:800px){
 main{width:calc(100% - 36px);max-width:680px;margin:22px auto 42px}
-.stage{grid-template-columns:1fr;gap:9px;padding:15px 0 18px 39px}
-.stage-num{left:0;top:15px;width:26px;height:26px}.stage:before{left:12px}
-.stage.is-first:before{top:26px}.stage.is-last:before{height:26px}
-.stage+.stage .branches{border:0;padding:0;margin:0}.branch{font-size:14px;grid-template-columns:43px 1fr;gap:6px;padding-left:13px}
-.stage-head h3{font-size:17px}.stage-head .handoff{font-size:13px}.controls{gap:8px;margin:14px 0 10px}.roles button{padding:5px 11px}
 .projects{display:block}.project:first-child{padding:0}.project+.project{border:0;border-top:1px solid var(--line);padding:15px 0 0;margin-top:16px}
 }
 @media(max-width:580px){
@@ -78,11 +50,8 @@ nav{gap:16px}
 @media print{
 @page{margin:12mm}
 main{width:100%;max-width:none;margin:0}
-nav,footer,.controls,.quiet,.viewer{display:none!important}
+nav,footer,.quiet,.viewer{display:none!important}
 header{padding-bottom:6px}.major{margin-top:12px}
-.stage{grid-template-columns:29% 1fr;gap:15px;padding:10px 0 11px 35px;break-inside:avoid}
-.stage-head h3{font-size:12pt}.stage-num{top:9px}
-.stage+.stage .branches,.stage+.stage .stage-head{border-top:0;margin:0;padding-top:0}
 .branch,.note p,.overview,.intro{font-size:10pt}
 .projects{display:grid}.project:first-child{padding-right:12px}.project+.project{border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 12px}
 .shot-grid,.mobile-pair .shot-grid{display:grid;grid-template-columns:1fr 1fr}
@@ -90,24 +59,90 @@ header{padding-bottom:6px}.major{margin-top:12px}
 h2,h3,h4,figcaption{break-after:avoid}
 }
 .branch-ref{overflow-wrap:anywhere}
-.stage-head h3{display:flex;align-items:center;gap:10px}
-.stage-head h3:after{content:"";flex:1;border-top:1px solid #d0d9e2;margin-right:-35px;transform:translateY(3px)}
-.stage-head:before{content:"";position:absolute;left:29px;top:32px;width:11px;border-top:1px solid #c5d1df}
-@media(max-width:800px){.stage-head h3:after{display:none}.stage-head:before{left:25px;top:28px;width:9px}.branches{position:relative}.branches:before{content:"";position:absolute;left:-26px;top:17px;width:26px;border-top:1px solid #c5d1df}}
-@media print{.stage-head h3:after,.branches:before,.stage-head:before{display:none}}
-
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.future{margin-top:5px;font-size:13px;color:var(--muted)}.future strong{font-weight:600}
-.stage.is-first .stage-head,.stage.is-first .branches{border-top:0}
-.branch.is-first:before{top:17px}.branch.is-last:before{bottom:auto;height:17px}.branch.is-only:before{display:none}
+#sop {
+  --core: 164px;
+  --gap: 22px;
+  --rule: #a8b2bc;
+  --side-rule: #c1c9d1;
+  --dot: 30px;
+  --half-dot: 15px;
+  --node-top: 19px;
+  --connector: calc(var(--gap) + var(--core) / 2 - var(--half-dot));
+}
+.lane-heads, .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--core) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+.lane-heads {margin-top: 18px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 9px}
+.lane-heads strong {font-size: 16px; font-weight: 650}
+.lane-heads span {color: var(--muted); font-size: 13px; text-align: center}
+.axis {padding: 0; margin: 0; list-style: none}
+.stage {position: relative; align-items: start; isolation: isolate; padding: var(--node-top) 0 22px; scroll-margin-top: 12px}
+.stage::before {content: ""; z-index: -1; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); transform: translateX(-50%)}
+.stage:first-child::before {top: calc(var(--node-top) + var(--half-dot))}
+.stage:last-child::before {bottom: auto; height: calc(var(--node-top) + var(--half-dot))}
+.stage-core {grid-column: 2; grid-row: 1; text-align: center; min-width: 0; justify-self: stretch}
+.stage-num {display: grid; place-items: center; margin: 0 auto; width: var(--dot); height: var(--dot); border-radius: 50%; background: #34485a; color: #fff; font: 600 12px ui-monospace, SFMono-Regular, Consolas, monospace}
+.stage-copy {display: table; background: #fff; padding: 4px 3px 5px; margin: 0 auto}
+.stage-copy h3 {font-size: 16px; font-weight: 650; line-height: 1.5; margin: 0}
+.handoff {font-size: 12px; line-height: 1.6; margin-top: 3px; color: var(--muted); text-wrap: pretty}
+.handoff strong {font-weight: 550; margin-right: 4px}
+.lane {position: relative; min-width: 0; grid-row: 1; padding-top: 2px}
+.lane-design {grid-column: 1}
+.lane-dev {grid-column: 3}
+.lane::after {position: absolute; content: ""; width: var(--connector); height: 1px; top: var(--half-dot); background: var(--side-rule)}
+.lane-design::after {left: 100%}
+.lane-dev::after {right: 100%}
+.branch {display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere}
+.branch + .branch {margin-top: 9px}
+.branch-name {font-weight: 630; font-size: 14px; line-height: 1.82; color: #394c5f}
+.note {margin-top: 3px}
+.note summary {color: var(--blue); font-size: 13px; width: fit-content}
+.note p, .future {color: var(--muted); margin-top: 5px; font-size: 14px}
+.future strong {font-weight: 600}
+.sr-only {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+@media (min-width: 761px) and (max-width: 1000px) {
+  #sop {--core: 130px; --gap: 13px}
+  .branch {display: block}
+  .branch-name {display: block}
+}
+@media (max-width: 760px) {
+  #sop {--core: 22px; --gap: 6px; --dot: 25px; --half-dot: 12.5px; --node-top: 17px}
+  .lane-heads {margin-top: 15px}
+  .lane-heads strong {font-size: 14px}
+  .lane-heads span {font-size: 0}
+  .stage {row-gap: 11px; padding-bottom: 19px}
+  .stage-core {grid-column: 1 / -1; display: grid; justify-items: center; row-gap: 0; justify-self: center; max-width: 100%}
+  .stage-copy {padding: 2px 9px 3px}
+  .stage-copy h3 {font-size: 16px}
+  .handoff {max-width: 25em; margin-top: 1px}
+  .lane {grid-row: 2; padding: 0}
+  .lane::after {width: calc(var(--gap) + var(--core) / 2); top: 11px}
+  .stage:last-child::before {height: auto; bottom: 0}
+  .stage:last-child::after {content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--rule); left: 50%; bottom: 0; transform: translateX(-50%)}
+  .branch {display: block; font-size: 14px; line-height: 1.62}
+  .branch-name {display: block; font-size: 13px}
+  .note p, .future, .note summary {font-size: 13px}
+}
+@media print {
+  #sop {--core: 90px; --gap: 10px; --node-top: 8px; --dot: 22px; --half-dot: 11px}
+  .stage {grid-template-columns: minmax(0,1fr) var(--core) minmax(0,1fr); padding-bottom: 9px; break-inside: avoid}
+  .stage-core {grid-column: 2; grid-row: 1}
+  .lane {grid-row: 1}
+  .lane::after {width: var(--connector)}
+  .stage-num {background: #fff; color: #253645; border: 1px solid var(--rule)}
+  .branch {display: block; font-size: 9pt}
+  .branch-name, .handoff, .note p, .future {font-size: 8pt}
+  .stage-copy h3 {font-size: 11pt}
+}
 </style></head><body><main id="top">
 <header><div class="headbar"><h1>设计交付简报</h1><button class="quiet" type="button" id="print">打印</button></div>
 <p class="header-meta">Bencher 与 UniView　·　2026 年 12 月 7 日更新</p>
 <nav aria-label="简报目录"><a href="#sop">职责与步骤</a><a href="#requests">PR 进度</a><a href="#comparison">改前 / 改后</a></nav></header>
 <section class="major" id="sop" aria-labelledby="sop-title"><h2 id="sop-title">交付 SOP</h2>
-<p class="intro">沿主轴看每一步要交付什么，或选择角色，只看自己参与的节点。</p>
-<div class="controls"><div class="roles" role="group" aria-label="按职责筛选步骤"><button type="button" data-filter="all" aria-pressed="true" aria-controls="axis">全部职责</button><button type="button" data-filter="design" aria-pressed="false" aria-controls="axis">设计师</button><button type="button" data-filter="product" aria-pressed="false" aria-controls="axis">产品</button><button type="button" data-filter="dev" aria-pressed="false" aria-controls="axis">开发</button></div><span id="count" class="count" aria-live="polite">全部 8 个节点</span></div>
-<ol class="axis" id="axis"><li class="stage" id="step-1" data-step="1" data-participants="design product"><span class="stage-num" aria-hidden="true">01</span><div class="stage-head"><h3><span class="sr-only">第 1 步 · </span>定义问题</h3><p class="handoff"><strong>交付</strong>问题截图、复现步骤、业务验收条件</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>从真实入口复现，圈出用户卡住的位置。把截图、操作和实际结果交给产品。</p></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>确认受影响的用户和本次范围，与设计师约定做完哪个操作后应看到什么结果。</p><details class="note"><summary>验收条件示例</summary><p>已选两个类目时，点标签文字仍保留两项；点其中一个 × 后，计数变为 1，搜索词仍保留。</p></details></div></div></div></li><li class="stage" id="step-2" data-step="2" data-participants="design dev"><span class="stage-num" aria-hidden="true">02</span><div class="stage-head"><h3><span class="sr-only">第 2 步 · </span>保留基线</h3><p class="handoff"><strong>交付</strong>改前版本、任务分支、测试记录</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 核对仓库和目标分支，创建任务分支。保存基线提交号、页面入口和测试记录，供改后复拍。</p></div></div><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>当仓库权限、环境或分支不明确时，帮设计师确认正确的基线和启动方式。</p></div></div></div></li><li class="stage" id="step-3" data-step="3" data-participants="design product"><span class="stage-num" aria-hidden="true">03</span><div class="stage-head"><h3><span class="sr-only">第 3 步 · </span>定稿交互</h3><p class="handoff"><strong>交付</strong>状态说明、适用设备、预期结果</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>用同一条数据比较方案，定下默认值、选中态、点击范围和收起方式。优先沿用产品已有组件。 团队设计系统 UniDesin 发布前，桌面可参考 Ant Design，手机可参考 Ant Design Mobile。</p><details class="note"><summary>UniView 定稿示例</summary><p>UniView 用同一张卡比较了三种箭头位置，最终采用右侧居中；整卡和箭头都进入同一详情页。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>确认哪些行为会改变业务数据。例如入学年月为空时只提示当月，用户选定后才写入。</p></div></div></div></li><li class="stage" id="step-4" data-step="4" data-participants="design product"><span class="stage-num" aria-hidden="true">04</span><div class="stage-head"><h3><span class="sr-only">第 4 步 · </span>实现与预览</h3><p class="handoff"><strong>交付</strong>原页面预览、对照图、待补材料清单</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 在原组件实现并初测。用相同入口、数据和视口截改前与改后，把预览交给产品走一遍。</p><details class="note"><summary>给 Codex 的开工指令</summary><p>请在 [仓库和分支] 的 [页面入口] 按 [操作] 复现。先给出现有规则与可选方案，等我定稿，再修改 [范围]。用同一条测试记录提供桌面和手机预览及前后对照。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>核对对外文案和待补材料。Logo 找品牌或合作方确认，样例文件找内容负责人，业务数字找数据负责人。逐项记下确认人和是否影响发布。</p></div></div></div></li><li class="stage" id="step-5" data-step="5" data-participants="design product dev"><span class="stage-num" aria-hidden="true">05</span><div class="stage-head"><h3><span class="sr-only">第 5 步 · </span>按目标设备验收</h3><p class="handoff"><strong>交付</strong>验收结果、设备记录、待复测项</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>复验布局、焦点、键盘及触控。地址栏、软键盘或吸顶会影响操作时，用目标真机复测，并区分模拟通过、真机通过和待复核。</p><p class="future"><strong>未来的小程序项目</strong>　设计师在立项时调研微信小程序与 Web 的导航、组件、键盘及开发方式差异，再单列真机验收项。</p><details class="note"><summary>设备清单与本次复测</summary><p>UniView 本轮桌面取样为 1280×720、1392×866、1920×1080，覆盖窄桌面、中间宽度和宽屏，其他项目按目标设备选尺寸。手机网页待在 iPhone Safari 上选中类目、滚动收起地址栏、唤起键盘，检查吸顶栏有无遮挡、标签能否移除。Bencher 本次验收重点是桌面键盘操作与面板向下展开。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>按第一步的业务条件走完整个任务，核对数据是否保存、筛选结果是否正确、详情是否对应所选项目。</p><details class="note"><summary>业务验收示例</summary><p>UniView 可先搜索，再选多个类目并逐个取消，最后恢复全部；核对零项、一项和多项结果。中英文各打开一次详情并返回目录；有下载资源时核对解压后的文件与项目一致。</p></details></div></div><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>遇到特定设备才能复现的问题时，按设备、操作和截图定位，交回修复版本及受影响的入口。</p></div></div></div></li><li class="stage" id="step-6" data-step="6" data-participants="design"><span class="stage-num" aria-hidden="true">06</span><div class="stage-head"><h3><span class="sr-only">第 6 步 · </span>提交版本</h3><p class="handoff"><strong>交付</strong>远端分支、提交号、测试结果</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 核对改动范围，先 commit，再 push 到任务分支。记录最新提交号、已通过的检查和待确认项，随版本交接。</p><details class="note"><summary>换人或换账号时交接什么</summary><p>把仓库、任务分支、提交号、预览启动方式、定稿规则、测试结果和待办留在一起。尚未提交的改动单独列明，让接手人能复验同一条路径。</p></details></div></div></div></li><li class="stage" id="step-7" data-step="7" data-participants="design dev"><span class="stage-num" aria-hidden="true">07</span><div class="stage-head"><h3><span class="sr-only">第 7 步 · </span>PR 评审</h3><p class="handoff"><strong>交付</strong>PR 链接、评审人、评审结论</p></div><div class="branches"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>向约定的目标分支提 PR，附上改前改后和复验路径。收到修改意见后，在同一分支补交并复测。</p><details class="note"><summary>发给开发的交接模板</summary><p>[页面/功能] 已提 PR：[链接]。本次改了 [行为]，已验证 [设备和场景]，[项目] 待复核。提交分支为 [分支]，目标分支为 [分支]，请 [评审人或团队] 评审。</p></details></div></div><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>认领评审或响应邀请。对照最新提交检查代码、回归范围和自动检查，在 PR 留下通过结论或具体修改项。</p><details class="note"><summary>UniView 的自动检查为何重跑</summary><p>旧提交在干净环境中安装依赖失败。提交 9797eef6 补齐锁文件中 next-intl 使用的 @swc/helpers（SWC 辅助依赖）记录。最新提交的 frontend-unit、test、merge-proof 三项均通过。 <a href="https://github.com/UniPat-AI/uniview-node/commit/9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc">查看修复提交</a></p></details></div></div></div></li><li class="stage" id="step-8" data-step="8" data-participants="dev design product"><span class="stage-num" aria-hidden="true">08</span><div class="stage-head"><h3><span class="sr-only">第 8 步 · </span>发布与复验</h3><p class="handoff"><strong>交付</strong>发布版本、线上入口、验收结论</p></div><div class="branches"><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>评审通过后按团队流程合并并部署，把发布版本、环境和可访问的线上入口交给设计与产品。</p><details class="note"><summary>区分合并和上线</summary><p>以 PR 合并记录确认代码已进入目标分支，以部署记录和线上版本确认发布。发布后请设计师和产品按原路径复验。</p></details></div></div><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>在发布后的入口复验定稿交互，记录遗留问题。与其他设计师确认可复用的组件规则后，再补入团队规范。</p></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>按最初的验收条件核对线上业务结果。关闭已解决的问题，给遗留项指定跟进人。</p></div></div></div></li></ol></section>
+<div class="lane-heads" aria-hidden="true"><strong>设计师与产品</strong><span>交付步骤</span><strong>开发</strong></div>
+<ol class="axis" id="axis"><li class="stage" id="step-1" data-step="1"><div class="stage-core"><span class="stage-num" aria-hidden="true">01</span><div class="stage-copy"><h3><span class="sr-only">第 1 步 · </span>定义问题</h3><p class="handoff"><strong>交付</strong>问题截图、复现步骤、业务验收条件</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>从真实入口复现，圈出用户卡住的位置。把截图、操作和实际结果交给产品。</p></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>确认受影响的用户和本次范围，与设计师约定做完哪个操作后应看到什么结果。</p><details class="note"><summary>验收条件示例</summary><p>已选两个类目时，点标签文字仍保留两项；点其中一个 × 后，计数变为 1，搜索词仍保留。</p></details></div></div></div></li><li class="stage" id="step-2" data-step="2"><div class="stage-core"><span class="stage-num" aria-hidden="true">02</span><div class="stage-copy"><h3><span class="sr-only">第 2 步 · </span>保留基线</h3><p class="handoff"><strong>交付</strong>改前版本、任务分支、测试记录</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 核对仓库和目标分支，创建任务分支。保存基线提交号、页面入口和测试记录，供改后复拍。</p></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>当仓库权限、环境或分支不明确时，帮设计师确认正确的基线和启动方式。</p></div></div></div></li><li class="stage" id="step-3" data-step="3"><div class="stage-core"><span class="stage-num" aria-hidden="true">03</span><div class="stage-copy"><h3><span class="sr-only">第 3 步 · </span>定稿交互</h3><p class="handoff"><strong>交付</strong>状态说明、适用设备、预期结果</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>用同一条数据比较方案，定下默认值、选中态、点击范围和收起方式。优先沿用产品已有组件。 团队设计系统 UniDesin 发布前，桌面可参考 Ant Design，手机可参考 Ant Design Mobile。</p><details class="note"><summary>UniView 定稿示例</summary><p>UniView 用同一张卡比较了三种箭头位置，最终采用右侧居中；整卡和箭头都进入同一详情页。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>确认哪些行为会改变业务数据。例如入学年月为空时只提示当月，用户选定后才写入。</p></div></div></div></li><li class="stage" id="step-4" data-step="4"><div class="stage-core"><span class="stage-num" aria-hidden="true">04</span><div class="stage-copy"><h3><span class="sr-only">第 4 步 · </span>实现与预览</h3><p class="handoff"><strong>交付</strong>原页面预览、对照图、待补材料清单</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 在原组件实现并初测。用相同入口、数据和视口截改前与改后，把预览交给产品走一遍。</p><details class="note"><summary>给 Codex 的开工指令</summary><p>请在 [仓库和分支] 的 [页面入口] 按 [操作] 复现。先给出现有规则与可选方案，等我定稿，再修改 [范围]。用同一条测试记录提供桌面和手机预览及前后对照。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>核对对外文案和待补材料。Logo 找品牌或合作方确认，样例文件找内容负责人，业务数字找数据负责人。逐项记下确认人和是否影响发布。</p></div></div></div></li><li class="stage" id="step-5" data-step="5"><div class="stage-core"><span class="stage-num" aria-hidden="true">05</span><div class="stage-copy"><h3><span class="sr-only">第 5 步 · </span>按目标设备验收</h3><p class="handoff"><strong>交付</strong>验收结果、设备记录、待复测项</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>复验布局、焦点、键盘及触控。地址栏、软键盘或吸顶会影响操作时，用目标真机复测，并区分模拟通过、真机通过和待复核。</p><p class="future"><strong>未来的小程序项目</strong>　设计师在立项时调研微信小程序与 Web 的导航、组件、键盘及开发方式差异，再单列真机验收项。</p><details class="note"><summary>设备清单与本次复测</summary><p>UniView 本轮桌面取样为 1280×720、1392×866、1920×1080，覆盖窄桌面、中间宽度和宽屏，其他项目按目标设备选尺寸。手机网页待在 iPhone Safari 上选中类目、滚动收起地址栏、唤起键盘，检查吸顶栏有无遮挡、标签能否移除。Bencher 本次验收重点是桌面键盘操作与面板向下展开。</p></details></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>按第一步的业务条件走完整个任务，核对数据是否保存、筛选结果是否正确、详情是否对应所选项目。</p><details class="note"><summary>业务验收示例</summary><p>UniView 可先搜索，再选多个类目并逐个取消，最后恢复全部；核对零项、一项和多项结果。中英文各打开一次详情并返回目录；有下载资源时核对解压后的文件与项目一致。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>遇到特定设备才能复现的问题时，按设备、操作和截图定位，交回修复版本及受影响的入口。</p></div></div></div></li><li class="stage" id="step-6" data-step="6"><div class="stage-core"><span class="stage-num" aria-hidden="true">06</span><div class="stage-copy"><h3><span class="sr-only">第 6 步 · </span>提交版本</h3><p class="handoff"><strong>交付</strong>远端分支、提交号、测试结果</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>让 Codex 核对改动范围，先 commit，再 push 到任务分支。记录最新提交号、已通过的检查和待确认项，随版本交接。</p><details class="note"><summary>换人或换账号时交接什么</summary><p>把仓库、任务分支、提交号、预览启动方式、定稿规则、测试结果和待办留在一起。尚未提交的改动单独列明，让接手人能复验同一条路径。</p></details></div></div></div></li><li class="stage" id="step-7" data-step="7"><div class="stage-core"><span class="stage-num" aria-hidden="true">07</span><div class="stage-copy"><h3><span class="sr-only">第 7 步 · </span>PR 评审</h3><p class="handoff"><strong>交付</strong>PR 链接、评审人、评审结论</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>向约定的目标分支提 PR，附上改前改后和复验路径。收到修改意见后，在同一分支补交并复测。</p><details class="note"><summary>发给开发的交接模板</summary><p>[页面/功能] 已提 PR：[链接]。本次改了 [行为]，已验证 [设备和场景]，[项目] 待复核。提交分支为 [分支]，目标分支为 [分支]，请 [评审人或团队] 评审。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>认领评审或响应邀请。对照最新提交检查代码、回归范围和自动检查，在 PR 留下通过结论或具体修改项。</p><details class="note"><summary>UniView 的自动检查为何重跑</summary><p>旧提交在干净环境中安装依赖失败。提交 9797eef6 补齐锁文件中 next-intl 使用的 @swc/helpers（SWC 辅助依赖）记录。最新提交的 frontend-unit、test、merge-proof 三项均通过。 <a href="https://github.com/UniPat-AI/uniview-node/commit/9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc">查看修复提交</a></p></details></div></div></div></li><li class="stage" id="step-8" data-step="8"><div class="stage-core"><span class="stage-num" aria-hidden="true">08</span><div class="stage-copy"><h3><span class="sr-only">第 8 步 · </span>发布与复验</h3><p class="handoff"><strong>交付</strong>发布版本、线上入口、验收结论</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name">设计师</strong><div><p>在发布后的入口复验定稿交互，记录遗留问题。与其他设计师确认可复用的组件规则后，再补入团队规范。</p></div></div><div class="branch" data-role="product"><strong class="branch-name">产品</strong><div><p>按最初的验收条件核对线上业务结果。关闭已解决的问题，给遗留项指定跟进人。</p></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name">开发</strong><div><p>评审通过后按团队流程合并并部署，把发布版本、环境和可访问的线上入口交给设计与产品。</p><details class="note"><summary>区分合并和上线</summary><p>以 PR 合并记录确认代码已进入目标分支，以部署记录和线上版本确认发布。发布后请设计师和产品按原路径复验。</p></details></div></div></div></li></ol></section>
 <section id="requests" class="major" aria-labelledby="pr-title"><h2 id="pr-title">PR 进度</h2><p class="intro">两条 PR 均待评审，目标分支为 <code>dev</code>。下列时间均为北京时间。</p><section class="projects" aria-label="两条 PR 的改动与进度">
 <article class="project" aria-labelledby="bencher">
 <div class="project-head"><h3 id="bencher" lang="en">Bencher</h3><a class="pr-link" href="https://github.com/UniPat-AI/tapinu-center/pull/55" aria-label="在 GitHub 查看 Bencher PR #55">PR #55 <span aria-hidden="true">↗</span></a></div>
@@ -145,49 +180,11 @@ h2,h3,h4,figcaption{break-after:avoid}
 <div class="viewer-head"><h2 id="viewer-title"></h2><div class="viewer-actions"><button type="button" class="quiet" data-size aria-pressed="false">原始尺寸</button><button type="button" class="quiet" data-close>关闭</button></div></div>
 <div class="viewer-body"><img alt=""></div>
 </dialog><script>
-const stages=[...document.querySelectorAll('.stage')];
-const filters=[...document.querySelectorAll('[data-filter]')];
-const names={all:'全部',design:'设计师',product:'产品',dev:'开发'};
-function renderRole(requested) {
-  const role = Object.prototype.hasOwnProperty.call(names,requested) ? requested : 'all';
-  filters.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.filter === role)));
-  let visible=[];
-  stages.forEach(stage => {
-    stage.classList.remove('is-first','is-last');
-    const branches=[...stage.querySelectorAll('.branch')];
-    const relevant=branches.filter(branch => role === 'all' || role === branch.dataset.role);
-    branches.forEach(branch => {
-      branch.hidden=!relevant.includes(branch);
-      branch.classList.toggle('is-first',relevant[0]===branch);
-      branch.classList.toggle('is-last',relevant[relevant.length-1]===branch);
-      branch.classList.toggle('is-only',relevant.length===1 && relevant[0]===branch);
-    });
-    stage.hidden=relevant.length===0;
-    if (!stage.hidden) visible.push(stage);
-  });
-  visible[0]?.classList.add('is-first');
-  visible[visible.length-1]?.classList.add('is-last');
-  document.getElementById('count').textContent=role==='all' ? '全部 8 个节点' : names[role]+'参与 '+visible.length+' 个节点';
-}
-filters.forEach(button => button.addEventListener('click',() => {
-  const role=button.dataset.filter;
-  renderRole(role);
-  try {
-    const url=new URL(location.href);
-    if (role==='all') url.searchParams.delete('role');
-    else url.searchParams.set('role',role);
-    if (/^#step-/.test(url.hash)) url.hash='sop';
-    history.replaceState(null,'',url);
-  } catch {}
-}));
-function initialRole() {renderRole(new URLSearchParams(location.search).get('role'));}
-initialRole();
-window.addEventListener('popstate',initialRole);
 document.getElementById('print').addEventListener('click',() => window.print());
 let printState=null;
 window.addEventListener('beforeprint',() => {
   if (printState) return;
-  const notes=[...document.querySelectorAll('.stage:not([hidden]) .branch:not([hidden]) details')];
+  const notes=[...document.querySelectorAll('.axis .note')];
   printState=notes.filter(note => !note.open);
   printState.forEach(note => {note.open=true;});
 });
