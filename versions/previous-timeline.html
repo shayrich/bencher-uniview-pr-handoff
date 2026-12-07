@@ -59,124 +59,67 @@ header{padding-bottom:6px}.major{margin-top:12px}
 h2,h3,h4,figcaption{break-after:avoid}
 }
 .branch-ref{overflow-wrap:anywhere}
-#sop {
-  --core: 164px;
-  --gap: 22px;
-  --rule: #a8b2bc;
-  --side-rule: #c1c9d1;
-  --dot: 30px;
-  --half-dot: 15px;
-  --node-top: 19px;
-  --connector: calc(var(--gap) + var(--core) / 2 - var(--half-dot));
-}
-.lane-heads, .stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--core) minmax(0, 1fr);
-  column-gap: var(--gap);
-}
-.lane-heads {margin-top: 18px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 9px}
-.lane-heads strong {font-size: 16px; font-weight: 650}
-.lane-heads span {color: var(--muted); font-size: 13px; text-align: center}
-.axis {padding: 0; margin: 0; list-style: none}
-.stage {position: relative; align-items: start; isolation: isolate; padding: var(--node-top) 0 22px; scroll-margin-top: 12px}
-.stage::before {content: ""; z-index: -1; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); transform: translateX(-50%)}
-.stage:first-child::before {top: calc(var(--node-top) + var(--half-dot))}
-.stage:last-child::before {bottom: auto; height: calc(var(--node-top) + var(--half-dot))}
-.stage-core {grid-column: 2; grid-row: 1; text-align: center; min-width: 0; justify-self: stretch}
-.stage-num {display: grid; place-items: center; margin: 0 auto; width: var(--dot); height: var(--dot); border-radius: 50%; background: #34485a; color: #fff; font: 600 12px ui-monospace, SFMono-Regular, Consolas, monospace}
-.stage-copy {display: table; background: #fff; padding: 4px 3px 5px; margin: 0 auto}
-.stage-copy h3 {font-size: 16px; font-weight: 650; line-height: 1.5; margin: 0}
-.handoff {font-size: 12px; line-height: 1.6; margin-top: 3px; color: var(--muted); text-wrap: pretty}
-.handoff strong {font-weight: 550; margin-right: 4px}
-.lane {position: relative; min-width: 0; grid-row: 1; padding-top: 2px}
-.lane-design {grid-column: 1}
-.lane-dev {grid-column: 3}
-.lane::after {position: absolute; content: ""; width: var(--connector); height: 1px; top: var(--half-dot); background: var(--side-rule)}
-.lane-design::after {left: 100%}
-.lane-dev::after {right: 100%}
-.branch {display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere}
-.branch + .branch {margin-top: 9px}
-.branch-name {font-weight: 630; font-size: 14px; line-height: 1.82; color: #394c5f}
-.note {margin-top: 3px}
-.note summary {color: var(--blue); font-size: 13px; width: fit-content}
-.note p, .future {color: var(--muted); margin-top: 5px; font-size: 14px}
-.future strong {font-weight: 600}
-.sr-only {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
-@media (min-width: 761px) and (max-width: 1000px) {
-  #sop {--core: 130px; --gap: 13px}
-  .branch {display: block}
-  .branch-name {display: block}
-}
-@media (max-width: 760px) {
-  #sop {--core: 22px; --gap: 6px; --dot: 25px; --half-dot: 12.5px; --node-top: 17px}
-  .lane-heads {margin-top: 15px}
-  .lane-heads strong {font-size: 14px}
-  .lane-heads span {font-size: 0}
-  .stage {row-gap: 11px; padding-bottom: 19px}
-  .stage-core {grid-column: 1 / -1; display: grid; justify-items: center; row-gap: 0; justify-self: center; max-width: 100%}
-  .stage-copy {padding: 2px 9px 3px}
-  .stage-copy h3 {font-size: 16px}
-  .handoff {max-width: 25em; margin-top: 1px}
-  .lane {grid-row: 2; padding: 0}
-  .lane::after {width: calc(var(--gap) + var(--core) / 2); top: 11px}
-  .stage:last-child::before {height: auto; bottom: 0}
-  .stage:last-child::after {content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--rule); left: 50%; bottom: 0; transform: translateX(-50%)}
-  .branch {display: block; font-size: 14px; line-height: 1.62}
-  .branch-name {display: block; font-size: 13px}
-  .note p, .future, .note summary {font-size: 13px}
-}
-@media print {
-  #sop {--core: 90px; --gap: 10px; --node-top: 8px; --dot: 22px; --half-dot: 11px}
-  .stage {grid-template-columns: minmax(0,1fr) var(--core) minmax(0,1fr); padding-bottom: 9px; break-inside: avoid}
-  .stage-core {grid-column: 2; grid-row: 1}
-  .lane {grid-row: 1}
-  .lane::after {width: var(--connector)}
-  .stage-num {background: #fff; color: #253645; border: 1px solid var(--rule)}
-  .branch {display: block; font-size: 9pt}
-  .branch-name, .handoff, .note p, .future {font-size: 8pt}
-  .stage-copy h3 {font-size: 11pt}
-}
-
-.role-icon{width:22px;height:22px;display:inline-grid;place-items:center;flex-shrink:0;border-radius:50%;vertical-align:middle}
+/* A continuous process axis with one arm for each contributing role. */
+#sop{--design-ink:#444b9e;--dev-ink:#994431;--design-line:#8889cb;--dev-line:#d9816c;--spine:#b5bbc9;--gutter:88px;--ring:42px;--curve:27px;--tip:5px}
+.lane-design,.role-key-design,.wire-left{--role-ink:var(--design-ink);--role-line:var(--design-line)}
+.lane-dev,.role-key-dev,.wire-right{--role-ink:var(--dev-ink);--role-line:var(--dev-line)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lane-heads,.stage{display:grid;grid-template-columns:minmax(0,1fr) var(--gutter) minmax(0,1fr)}
+.lane-heads{margin-top:22px;padding:0 0 12px;border-bottom:1px solid var(--line);align-items:center}
+.lane-heads>span{font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
+.role-key,.branch-name{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--role-ink)}
+.role-key{font-size:15px}.role-key-dev{grid-column:3;justify-self:end}
+.role-icon{display:inline-grid;place-items:center;flex:none;border-radius:50%;width:21px;height:21px}
 .role-icon svg{width:14px;height:14px}.role-icon.design{background:#4b53c6;color:white}.role-icon.dev{background:#fb796b;color:#37201f}
-.lane-heads strong{display:flex;gap:8px;align-items:center}
-.branch{grid-template-columns:23px minmax(0,1fr);gap:9px}.branch-name{line-height:1.45}.lane .role-icon{width:20px;height:20px}
-.dev-route{align-items:baseline;gap:5px 20px;border-block:1px solid var(--line);padding:10px 0;margin-top:14px}
-.dev-route strong{font-size:14px}.dev-route a,.case-jump{text-decoration:underline;text-underline-offset:3px}
-.internal .stage-num{background:white;color:#4e6070;border:1px solid #9ba8b3}
+.axis{list-style:none;position:relative;isolation:isolate;margin:12px 0 0;padding:10px 0 28px;background:radial-gradient(circle at 50% 4px,var(--design-line) 0 3px,transparent 3.8px),radial-gradient(circle at 50% calc(100% - 4px),var(--dev-line) 0 3px,transparent 3.8px)}
+.axis::before{content:"";position:absolute;top:4px;bottom:4px;left:50%;width:1px;transform:translateX(-50%);background:var(--spine);z-index:-1}
+.stage{position:relative;grid-template-rows:auto auto;align-items:start;padding:18px 0 10px;scroll-margin-top:14px}
+.stage-copy{grid-column:1;grid-row:1;align-self:end;padding:0 9px 8px;min-width:0}
+.stage.shared .stage-copy{grid-column:3}
+.stage-copy h3{font-size:17px;line-height:1.4;letter-spacing:-.015em}
+.handoff{font-size:13px;line-height:1.55;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}.handoff strong{font-weight:600;margin-right:5px}
+.junction{position:relative;grid-column:1/-1;grid-row:2;height:0;align-self:start;pointer-events:none;z-index:1}
+.stage-num{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:var(--ring);height:var(--ring);border:2px solid var(--design-line);border-radius:50%;background:white;color:var(--design-ink);display:grid;place-items:center;font:550 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.shared .stage-num{color:var(--dev-ink);border-color:var(--dev-line)}
+.wire{position:absolute;top:0;width:50%;height:var(--curve);color:var(--role-line)}
+.wire-left{left:0}.wire-right{right:0}
+.wire::before{content:"";position:absolute;top:0;height:1px;background:currentColor}
+.wire-left::before{left:var(--tip);right:var(--curve)}.wire-right::before{right:var(--tip);left:var(--curve)}
+.wire::after{content:"";width:6px;height:6px;position:absolute;top:.5px;transform:translateY(-50%);border-radius:50%;background:currentColor}
+.wire-left::after{left:calc(var(--tip) - 3px)}.wire-right::after{right:calc(var(--tip) - 3px)}
+.wire i{position:absolute;top:0;width:var(--curve);height:var(--curve);border-bottom:1px solid}
+.wire-left i{right:0;border-left:1px solid;border-bottom-left-radius:100%}.wire-right i{left:0;border-right:1px solid;border-bottom-right-radius:100%}
+.lane{min-width:0;grid-row:2;align-self:start;padding:10px 9px 0}.lane-design{grid-column:1}.lane-dev{grid-column:3}
+.branch{font-size:15px;line-height:1.68;overflow-wrap:anywhere}.branch-name{font-size:12px;line-height:1.5;margin-bottom:3px}
+.branch-name .sr-only{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.branch-name .role-icon{width:15px;height:15px}.branch-name svg{width:10px;height:10px}
+.note{margin-top:4px}.note summary{font-size:13px;line-height:1.6;color:var(--role-ink);width:fit-content}.note p{color:var(--muted);font-size:14px;margin-top:5px}
 .discussion ol{padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:14px 0}
 .discussion li{font-size:15px}.discussion li strong{display:block}.discussion li p{margin-top:3px}
-.meeting-order{font-size:14px;color:var(--muted)}.case-jump{display:inline-block;font-size:14px;margin-top:5px}
-@media(max-width:760px){.dev-route{gap:5px 14px}.dev-route strong{flex-basis:100%}.branch-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.discussion ol{grid-template-columns:1fr}.lane-heads strong:last-child{justify-self:start}}
-@media print{.dev-route{display:none}.role-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}.branch-name{display:none}}
-
-/* role-lane-colors */
-#sop{--design-ink:#41459c;--design-tint:#f5f5fd;--design-line:#8587d2;--dev-ink:#943f30;--dev-tint:#fff5f1;--dev-line:#d58671}
-.role-key-design,.lane-design{--role-ink:var(--design-ink);--role-tint:var(--design-tint);--role-line:var(--design-line)}
-.role-key-dev,.lane-dev{--role-ink:var(--dev-ink);--role-tint:var(--dev-tint);--role-line:var(--dev-line)}
-.lane-heads .role-key{color:var(--role-ink);border-bottom:2px solid var(--role-line);padding:0 0 6px;align-self:stretch;justify-self:stretch}
-.lane-heads{border-bottom:0;padding-bottom:0}
-.lane-heads>span{align-self:center}
-.lane .branch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--role-tint);border-inline-start:3px solid var(--role-line);padding:8px 11px}
-.lane .branch-name{position:static;display:inline-flex;align-items:center;align-self:start;gap:5px;height:auto;width:auto;overflow:visible;clip-path:none;color:var(--role-ink);font-size:13px;line-height:1.75}
-.branch-name .sr-only{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap}
-.lane .role-icon{width:17px;height:17px}.lane .role-icon svg{width:12px;height:12px}
-.lane .note summary,.dev-route a,.dev-route strong{color:var(--role-ink,var(--dev-ink))}
-@media(max-width:1000px){.lane .branch{display:block}.lane .branch-name{display:flex;width:fit-content;margin-bottom:3px}}
-@media(max-width:760px){.lane .branch{padding:6px 7px;border-inline-start-width:2px}.lane .branch-name{font-size:12px}.lane .role-icon{width:15px;height:15px}.lane-heads .role-key{justify-self:stretch}}
-@media print{.lane .branch{display:block;break-inside:avoid;background:white;border-inline-start-color:var(--role-ink)}.lane .branch-name{display:flex;margin-bottom:2px}.role-key,.branch-name{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.meeting-order{font-size:14px;color:var(--muted)}.case-jump{display:inline-block;font-size:14px;margin-top:5px;text-underline-offset:3px}
+@media(max-width:760px){
+ #sop{--gutter:48px;--ring:31px;--curve:20px;--tip:3px}
+ .lane-heads{margin-top:17px}.lane-heads>span{font-size:0}.role-key{font-size:14px}
+ .stage{padding:17px 0 6px}.stage-copy{padding:0 1px 6px}.stage-copy h3{font-size:15px}.handoff{font-size:12px;line-height:1.45}.stage-num{font-size:11px}
+ .lane{padding:8px 1px 0}.branch,.note p{font-size:14px}.discussion ol{grid-template-columns:1fr}
+}
+@media print{
+ #sop{--gutter:46px;--ring:24px;--curve:16px}.axis{padding:5px 0 14px}.stage{break-inside:avoid;padding:6px 0 3px}
+ .stage-copy h3{font-size:11pt}.lane{padding-top:4px}.branch,.handoff,.branch-name,.note p,.note summary{font-size:9pt}
+ .axis,.wire,.stage-num,.role-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style></head><body><main id="top">
 <header><div class="headbar"><h1>设计交付简报</h1><button class="quiet" type="button" id="print">打印</button></div>
 <p class="header-meta">Bencher 与 UniView　·　2026 年 12 月 7 日更新</p>
 <nav aria-label="简报目录"><a href="#sop">协作步骤</a><a href="#discussion">会上待确认</a><a href="#requests">PR 进度</a><a href="#comparison">改前 / 改后</a></nav></header>
 <section class="major" id="sop" aria-labelledby="sop-title"><h2 id="sop-title">交付 SOP</h2>
 <p class="intro">设计师先自验，再把代码、前后截图和测试结果一起交给开发。</p>
-<nav class="dev-route" aria-label="开发协作节点"><strong>开发参会看这四步</strong><a href="#step-2">02 确认起始分支</a><a href="#step-6">06 接收 PR</a><a href="#step-7">07 评审与 CI</a><a href="#step-8">08 合并发布</a></nav>
+
 <div class="lane-heads" aria-hidden="true"><strong class="role-key role-key-design"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span>设计师</strong><span>步骤与交付物</span><strong class="role-key role-key-dev"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span>开发</strong></div>
-<ol class="axis" id="axis"><li class="stage internal" id="step-1" data-step="1"><div class="stage-core"><span class="stage-num" aria-hidden="true">01</span><div class="stage-copy"><h3><span class="sr-only">第 1 步 · </span>写清要改什么</h3><p class="handoff"><strong>交付</strong>改前截图、操作步骤、验收条件</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>把遇到的问题圈在截图上，写明用户做什么、页面应该怎样回应。</p><details class="note"><summary>验收条件示例</summary><p>已选两个类目时，点标签文字仍保留两项；点其中一个 × 后，计数变为 1，搜索词仍保留。</p></details></div></div></div></li><li class="stage shared" id="step-2" data-step="2"><div class="stage-core"><span class="stage-num" aria-hidden="true">02</span><div class="stage-copy"><h3><span class="sr-only">第 2 步 · </span>从哪一版开始改</h3><p class="handoff"><strong>交付</strong>起始分支、任务分支、改前截图</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>从团队约定的分支新建本次修改用的分支。打开原页面，存下改前截图和用来演示的那条数据。</p><details class="note"><summary>用 Bencher 举例</summary><p>这次从 <code>dev</code> 新建 <code>codex/ux-11-month-picker</code>。改前打开 2016 年 9 月的记录并截图，改完再用同一条记录、同样大小的窗口截一张。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>确认改哪个仓库、从哪个分支开始。设计师打不开页面时，提供运行项目的命令和页面地址。</p></div></div></div></li><li class="stage internal" id="step-3" data-step="3"><div class="stage-core"><span class="stage-num" aria-hidden="true">03</span><div class="stage-copy"><h3><span class="sr-only">第 3 步 · </span>定下交互规则</h3><p class="handoff"><strong>交付</strong>操作规则、预期结果</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>沿用页面已有组件，写明默认显示什么、点哪里生效、选完怎样收起。</p><details class="note"><summary>UniView 定稿示例</summary><p>UniView 用同一张卡比较了三种箭头位置，最终采用右侧居中；整卡和箭头都进入同一详情页。</p></details></div></div></div></li><li class="stage internal" id="step-4" data-step="4"><div class="stage-core"><span class="stage-num" aria-hidden="true">04</span><div class="stage-copy"><h3><span class="sr-only">第 4 步 · </span>做出页面预览</h3><p class="handoff"><strong>交付</strong>预览地址、改前改后截图</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>在原页面实现改动。用同一条数据和相同的窗口大小再截一张，让大家看到同一次操作前后有什么变化。</p><details class="note"><summary>给 Codex 的开工指令</summary><p>请在 [仓库和分支] 的 [页面入口] 按 [操作] 复现。先给出现有规则与可选方案，等我定稿，再修改 [范围]。用同一条测试记录提供桌面和手机预览及前后对照。</p></details></div></div></div></li><li class="stage internal" id="step-5" data-step="5"><div class="stage-core"><span class="stage-num" aria-hidden="true">05</span><div class="stage-copy"><h3><span class="sr-only">第 5 步 · </span>推送前先自验</h3><p class="handoff"><strong>交付</strong>通过项、问题记录、待真机确认项</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>设计师先在目标设备上走完用户操作，记下预期和实际结果。发现问题就修好再试，没测到的单独标明。</p><details class="note"><summary>自验方法与可复制的 QA 提示词</summary><p>请按 [页面和操作] 在 [设备或浏览器] 逐项测试。每项写出预期、实际结果和通过情况，附问题截图。修复后重走相同步骤，把仍需真机确认的项目单列。</p></details><details class="note"><summary>两个案例实际测了什么</summary><p>Bencher 重点看桌面端已有年月回填、月份面板向下展开和键盘操作。UniView 已通过 16 项手机浏览器回归。iPhone Safari 地址栏收起、键盘弹出时是否遮挡筛选栏，仍待真机确认。</p><p>UniView 的桌面截图取自 1280×720、1392×866、1920×1080 三档窗口。这是该项目的取样，其他项目按用户设备选尺寸。</p></details><details class="note"><summary>业务验收示例</summary><p>UniView 可先搜索，再选多个类目并逐个取消，最后恢复全部；核对零项、一项和多项结果。中英文各打开一次详情并返回目录；有下载资源时核对解压后的文件与项目一致。</p></details></div></div></div></li><li class="stage shared" id="step-6" data-step="6"><div class="stage-core"><span class="stage-num" aria-hidden="true">06</span><div class="stage-copy"><h3><span class="sr-only">第 6 步 · </span>推送代码，提交 PR</h3><p class="handoff"><strong>交付</strong>PR 链接、目标分支、自验记录</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>自验后先保存本次修改（commit），再推送到任务分支（push）。在 GitHub 发起合并请求（PR），附上前后图、测试结果和待确认项。</p><details class="note"><summary>换人接手时留下什么</summary><p>留下仓库、分支名、提交号、打开预览的方法和待办。接手的人应能找到同一版代码，从同一页面复验。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>核对 PR 要合入哪个分支，按仓库约定接手评审。还没定评审人的仓库，在会上确认对接人。</p></div></div></div></li><li class="stage shared" id="step-7" data-step="7"><div class="stage-core"><span class="stage-num" aria-hidden="true">07</span><div class="stage-copy"><h3><span class="sr-only">第 7 步 · </span>评审与自动检查</h3><p class="handoff"><strong>交付</strong>评审意见、最新检查结果</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>收到修改意见或自动检查（CI）失败时，先看具体问题。在同一分支补改并推送，把新的检查结果贴回原 PR。</p><details class="note"><summary>发给开发的交接模板</summary><p>[页面/功能] 已提 PR：[链接]。本次改了 [行为]，已验证 [设备和场景]，[项目] 待复核。提交分支为 [分支]，目标分支为 [分支]，请 [评审人或团队] 评审。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>对照前后图和自验记录检查改动，在 PR 写明同意或需要修改的地方。仓库配置了 CI 时，核对最新一次测试和构建结果。</p><details class="note"><summary>UniView 遇到检查失败时怎么处理</summary><p>自动检查发现项目缺少一条依赖记录。补齐并推送后，最新提交的三项检查全部通过。 <a href="https://github.com/UniPat-AI/uniview-node/commit/9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc">查看修复提交</a></p></details></div></div></div></li><li class="stage shared" id="step-8" data-step="8"><div class="stage-core"><span class="stage-num" aria-hidden="true">08</span><div class="stage-copy"><h3><span class="sr-only">第 8 步 · </span>合并、发布与复验</h3><p class="handoff"><strong>交付</strong>发布版本、线上链接、复验结论</p></div></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>收到线上链接后，按第一步的操作再试一次。记下结果，仍有问题的附上页面和截图。</p></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>评审通过后按仓库约定合并到目标分支。部署完成后，把实际发布的版本和可访问的页面链接交给设计师。</p><details class="note"><summary>怎样确认已经上线</summary><p>PR 显示已合并，表示修改已经进入目标分支。确认发布还要看部署记录，并打开线上页面验证。</p></details></div></div></div></li></ol></section>
+<ol class="axis" id="axis"><li class="stage internal" id="step-1" data-step="1"><div class="stage-copy"><h3><span class="sr-only">第 1 步 · </span>写清要改什么</h3><p class="handoff"><strong>交付</strong>改前截图、操作步骤、验收条件</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="stage-num" aria-hidden="true">01</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>把遇到的问题圈在截图上，写明用户做什么、页面应该怎样回应。</p><details class="note"><summary>验收条件示例</summary><p>已选两个类目时，点标签文字仍保留两项；点其中一个 × 后，计数变为 1，搜索词仍保留。</p></details></div></div></div></li><li class="stage shared" id="step-2" data-step="2"><div class="stage-copy"><h3><span class="sr-only">第 2 步 · </span>从哪一版开始改</h3><p class="handoff"><strong>交付</strong>起始分支、任务分支、改前截图</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="wire wire-right"><i></i></span><span class="stage-num" aria-hidden="true">02</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>从团队约定的分支新建本次修改用的分支。打开原页面，存下改前截图和用来演示的那条数据。</p><details class="note"><summary>用 Bencher 举例</summary><p>这次从 <code>dev</code> 新建 <code>codex/ux-11-month-picker</code>。改前打开 2016 年 9 月的记录并截图，改完再用同一条记录、同样大小的窗口截一张。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>确认改哪个仓库、从哪个分支开始。设计师打不开页面时，提供运行项目的命令和页面地址。</p></div></div></div></li><li class="stage internal" id="step-3" data-step="3"><div class="stage-copy"><h3><span class="sr-only">第 3 步 · </span>定下交互规则</h3><p class="handoff"><strong>交付</strong>操作规则、预期结果</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="stage-num" aria-hidden="true">03</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>沿用页面已有组件，写明默认显示什么、点哪里生效、选完怎样收起。</p><details class="note"><summary>UniView 定稿示例</summary><p>UniView 用同一张卡比较了三种箭头位置，最终采用右侧居中；整卡和箭头都进入同一详情页。</p></details></div></div></div></li><li class="stage internal" id="step-4" data-step="4"><div class="stage-copy"><h3><span class="sr-only">第 4 步 · </span>做出页面预览</h3><p class="handoff"><strong>交付</strong>预览地址、改前改后截图</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="stage-num" aria-hidden="true">04</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>在原页面实现改动。用同一条数据和相同的窗口大小再截一张，让大家看到同一次操作前后有什么变化。</p><details class="note"><summary>给 Codex 的开工指令</summary><p>请在 [仓库和分支] 的 [页面入口] 按 [操作] 复现。先给出现有规则与可选方案，等我定稿，再修改 [范围]。用同一条测试记录提供桌面和手机预览及前后对照。</p></details></div></div></div></li><li class="stage internal" id="step-5" data-step="5"><div class="stage-copy"><h3><span class="sr-only">第 5 步 · </span>推送前先自验</h3><p class="handoff"><strong>交付</strong>通过项、问题记录、待真机确认项</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="stage-num" aria-hidden="true">05</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>设计师先在目标设备上走完用户操作，记下预期和实际结果。发现问题就修好再试，没测到的单独标明。</p><details class="note"><summary>自验方法与可复制的 QA 提示词</summary><p>请按 [页面和操作] 在 [设备或浏览器] 逐项测试。每项写出预期、实际结果和通过情况，附问题截图。修复后重走相同步骤，把仍需真机确认的项目单列。</p></details><details class="note"><summary>两个案例实际测了什么</summary><p>Bencher 重点看桌面端已有年月回填、月份面板向下展开和键盘操作。UniView 已通过 16 项手机浏览器回归。iPhone Safari 地址栏收起、键盘弹出时是否遮挡筛选栏，仍待真机确认。</p><p>UniView 的桌面截图取自 1280×720、1392×866、1920×1080 三档窗口。这是该项目的取样，其他项目按用户设备选尺寸。</p></details><details class="note"><summary>业务验收示例</summary><p>UniView 可先搜索，再选多个类目并逐个取消，最后恢复全部；核对零项、一项和多项结果。中英文各打开一次详情并返回目录；有下载资源时核对解压后的文件与项目一致。</p></details></div></div></div></li><li class="stage shared" id="step-6" data-step="6"><div class="stage-copy"><h3><span class="sr-only">第 6 步 · </span>推送代码，提交 PR</h3><p class="handoff"><strong>交付</strong>PR 链接、目标分支、自验记录</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="wire wire-right"><i></i></span><span class="stage-num" aria-hidden="true">06</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>自验后先保存本次修改（commit），再推送到任务分支（push）。在 GitHub 发起合并请求（PR），附上前后图、测试结果和待确认项。</p><details class="note"><summary>换人接手时留下什么</summary><p>留下仓库、分支名、提交号、打开预览的方法和待办。接手的人应能找到同一版代码，从同一页面复验。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>核对 PR 要合入哪个分支，按仓库约定接手评审。还没定评审人的仓库，在会上确认对接人。</p></div></div></div></li><li class="stage shared" id="step-7" data-step="7"><div class="stage-copy"><h3><span class="sr-only">第 7 步 · </span>评审与自动检查</h3><p class="handoff"><strong>交付</strong>评审意见、最新检查结果</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="wire wire-right"><i></i></span><span class="stage-num" aria-hidden="true">07</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>收到修改意见或自动检查（CI）失败时，先看具体问题。在同一分支补改并推送，把新的检查结果贴回原 PR。</p><details class="note"><summary>发给开发的交接模板</summary><p>[页面/功能] 已提 PR：[链接]。本次改了 [行为]，已验证 [设备和场景]，[项目] 待复核。提交分支为 [分支]，目标分支为 [分支]，请 [评审人或团队] 评审。</p></details></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>对照前后图和自验记录检查改动，在 PR 写明同意或需要修改的地方。仓库配置了 CI 时，核对最新一次测试和构建结果。</p><details class="note"><summary>UniView 遇到检查失败时怎么处理</summary><p>自动检查发现项目缺少一条依赖记录。补齐并推送后，最新提交的三项检查全部通过。 <a href="https://github.com/UniPat-AI/uniview-node/commit/9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc">查看修复提交</a></p></details></div></div></div></li><li class="stage shared" id="step-8" data-step="8"><div class="stage-copy"><h3><span class="sr-only">第 8 步 · </span>合并、发布与复验</h3><p class="handoff"><strong>交付</strong>发布版本、线上链接、复验结论</p></div><div class="junction" aria-hidden="true"><span class="wire wire-left"><i></i></span><span class="wire wire-right"><i></i></span><span class="stage-num" aria-hidden="true">08</span></div><div class="lane lane-design"><div class="branch" data-role="design"><strong class="branch-name"><span class="role-icon design" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-4 8-8 3 3-8 8-4 1Z"/><path d="m11 4 3 3"/></svg></span><span class="sr-only">设计师</span></strong><div><p>收到线上链接后，按第一步的操作再试一次。记下结果，仍有问题的附上页面和截图。</p></div></div></div><div class="lane lane-dev"><div class="branch" data-role="dev"><strong class="branch-name"><span class="role-icon dev" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5-4 4 4 4m6-8 4 4-4 4m-2-11-2 14"/></svg></span><span class="sr-only">开发</span></strong><div><p>评审通过后按仓库约定合并到目标分支。部署完成后，把实际发布的版本和可访问的页面链接交给设计师。</p><details class="note"><summary>怎样确认已经上线</summary><p>PR 显示已合并，表示修改已经进入目标分支。确认发布还要看部署记录，并打开线上页面验证。</p></details></div></div></div></li></ol></section>
 <section class="major discussion" id="discussion" aria-labelledby="discussion-title"><h2 id="discussion-title">会上请开发确认</h2>
 <ol><li><strong>仓库与评审人</strong><p>Bencher、UniView 的仓库分别由谁负责？今后向各仓库提交 PR，应该邀请谁评审？</p></li><li><strong>小程序与网页</strong><p>同一个交互做到微信小程序上，哪些地方需要换实现方式？哪些操作要另外做真机验收？</p></li></ol>
-<p class="meeting-order">会上先过这四个协作节点，请开发指出需要调整的步骤。后半场单独讨论官网埋点。</p></section>
+<p class="meeting-order">会上先梳理协作步骤，请开发指出需要调整的地方。后半场单独讨论官网埋点。</p></section>
 <section id="requests" class="major" aria-labelledby="pr-title"><h2 id="pr-title">PR 进度</h2><p class="intro">两条 PR 均待评审，目标分支为 <code>dev</code>。下列时间均为北京时间。</p><section class="projects" aria-label="两条 PR 的改动与进度">
 <article class="project" aria-labelledby="bencher">
 <div class="project-head"><h3 id="bencher" lang="en">Bencher</h3><a class="pr-link" href="https://github.com/UniPat-AI/tapinu-center/pull/55" aria-label="在 GitHub 查看 Bencher PR #55">PR #55 <span aria-hidden="true">↗</span></a></div>
