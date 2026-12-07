@@ -1,0 +1,20 @@
+{
+  "commit": "9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc",
+  "environment": "Chrome touch emulation, 390x844 CSS pixels, 2x DPR. PR catalog UI from Git archive with offline demo fixture; local Chinese detail target. Not a physical iPhone / production. Catalog screenshot crops start at catalog section.",
+  "catalogPath": "/?lang=zh#catalog",
+  "before": [
+    "前端设计师HTML代码\nDesigner-Level Frontend HTML",
+    "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）\nCUA / GUI-Agent"
+  ],
+  "after": [
+    "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）\nCUA / GUI-Agent"
+  ],
+  "removed": "CODING",
+  "remaining": "AGENT",
+  "selectedCountAfter": 1,
+  "sourceHref": "/projects/cc-gui/zh.html",
+  "target": "_blank",
+  "actualPath": "/projects/cc-gui/zh.html",
+  "actualH1": "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）",
+  "outboundRequests": 0
+}

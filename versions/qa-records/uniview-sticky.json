@@ -1,0 +1,122 @@
+{
+  "commit": "9797eef6b3f71dc57f7314cf9ff5f55b1321f6bc",
+  "environment": "Local demo, Chrome mobile emulation 390x844 @2x; not Safari hardware",
+  "open": {
+    "scroll": 458,
+    "vh": 844,
+    "max": 539,
+    "controls": {
+      "cls": "mobile-catalog-controls",
+      "top": 69.28125,
+      "h": 128,
+      "bottom": 197.28125
+    },
+    "catalog": {
+      "cls": "content-wrap",
+      "top": -0.40625,
+      "h": 844.40625,
+      "bottom": 844
+    },
+    "trigger": {
+      "cls": "mobile-domain-trigger has-selection",
+      "top": 139.28125,
+      "h": 44,
+      "bottom": 183.28125
+    },
+    "heading": {
+      "cls": "",
+      "top": 0,
+      "h": 0,
+      "bottom": 0
+    },
+    "card": {
+      "cls": "mobile-case",
+      "top": 249.28125,
+      "h": 81.59375,
+      "bottom": 330.875
+    },
+    "cardsAll": [
+      "前端设计师HTML代码\nDesigner-Level Frontend HTML",
+      "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）\nCUA / GUI-Agent"
+    ]
+  },
+  "options": 2,
+  "beforeScroll": {
+    "scroll": 458,
+    "vh": 844,
+    "max": 538,
+    "controls": {
+      "cls": "mobile-catalog-controls",
+      "top": 69.28125,
+      "h": 128,
+      "bottom": 197.28125
+    },
+    "catalog": {
+      "cls": "content-wrap",
+      "top": -0.40625,
+      "h": 844,
+      "bottom": 843.59375
+    },
+    "trigger": {
+      "cls": "mobile-domain-trigger has-selection",
+      "top": 139.28125,
+      "h": 44,
+      "bottom": 183.28125
+    },
+    "heading": {
+      "cls": "",
+      "top": 0,
+      "h": 0,
+      "bottom": 0
+    },
+    "card": {
+      "cls": "mobile-case",
+      "top": 249.28125,
+      "h": 81.59375,
+      "bottom": 330.875
+    },
+    "cardsAll": [
+      "前端设计师HTML代码\nDesigner-Level Frontend HTML",
+      "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）\nCUA / GUI-Agent"
+    ]
+  },
+  "sticky": {
+    "scroll": 530,
+    "vh": 844,
+    "max": 538,
+    "controls": {
+      "cls": "mobile-catalog-controls is-stuck",
+      "top": 0,
+      "h": 118,
+      "bottom": 118
+    },
+    "catalog": {
+      "cls": "content-wrap",
+      "top": -72.40625,
+      "h": 844,
+      "bottom": 771.59375
+    },
+    "trigger": {
+      "cls": "mobile-domain-trigger has-selection",
+      "top": 60,
+      "h": 44,
+      "bottom": 104
+    },
+    "heading": {
+      "cls": "",
+      "top": 0,
+      "h": 0,
+      "bottom": 0
+    },
+    "card": {
+      "cls": "mobile-case",
+      "top": 167.28125,
+      "h": 81.59375,
+      "bottom": 248.875
+    },
+    "cardsAll": [
+      "前端设计师HTML代码\nDesigner-Level Frontend HTML",
+      "GUI复杂轨迹数据 - OSWorld（windows+ubuntu）\nCUA / GUI-Agent"
+    ]
+  }
+}

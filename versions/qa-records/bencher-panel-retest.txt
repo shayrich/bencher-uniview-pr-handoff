@@ -1,0 +1,10 @@
+Bencher UX-11 · 2026-12-03 · 月份面板定位回归测试
+
+首次运行（日志摘录）
+FAIL  src/v2/components/__tests__/V2MonthField.test.tsx > V2MonthField > 视口底部剩余空间少于浮层高度时仍定位到字段下方
+AssertionError: expected 211 to be greater than or equal to 566
+
+修复后重跑该组件测试（日志摘录）
+✓ src/v2/components/__tests__/V2MonthField.test.tsx (13 tests) 1384ms
+Test Files  1 passed (1)
+Tests  13 passed (13)

@@ -1,0 +1,32 @@
+{
+  "version": "df2ea2eeb8990eb365e4be27cb2f83ecc59d66d1",
+  "route": "/v2/user/profile",
+  "section": "教育经历",
+  "viewport": [
+    1440,
+    950
+  ],
+  "deviceScaleFactor": 2,
+  "clip": {
+    "x": 289,
+    "y": 296,
+    "width": 724,
+    "height": 520
+  },
+  "profile": "local synthetic data",
+  "browser": "desktop Chromium",
+  "states": [
+    {
+      "id": "05-degree-open",
+      "desc": "学历展开，当前本科项显示勾选，箭头向上。",
+      "field": "2016-09",
+      "panel": null
+    },
+    {
+      "id": "06-degree-choice",
+      "desc": "选择硕士后，列表收起，学历字段显示硕士，箭头恢复向下。",
+      "field": "2016-09",
+      "panel": null
+    }
+  ]
+}
