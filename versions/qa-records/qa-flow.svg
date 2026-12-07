@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 308" width="1080" height="308" role="img" aria-labelledby="title desc">
+<title id="title">设计师的 QA 流程</title><desc id="desc">从左向右。设计师给出一条提示词，AI 列出用例并逐项检查。检查全部完成且没有问题，直接通过。有问题则逐项分工，AI 能修的自行修复，需要人工处理的交给设计师或开发。两条路径都按原步骤复测。未通过的问题回到修复分支，全部通过后结束。</desc>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7Z" fill="#587087"/></marker><marker id="back" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 7 3.5 0 7Z" fill="#87939e"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle}.node{font-size:18px;font-weight:620}.sub{font-size:13px;fill:#53606b}.edge{font-size:13px;font-weight:520;fill:#465a6d}.line,.secondary{fill:none;stroke:#587087;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.secondary{stroke:#87939e;stroke-width:1.4;stroke-dasharray:5 4}</style>
+<rect width="1080" height="308" fill="white"/>
+<!-- No issues on a completed initial check. -->
+<path class="secondary" d="M283 122V41Q283 33 291 33H995Q1003 33 1003 41V119" marker-end="url(#back)"/>
+<text class="edge" x="667" y="24">已完成全部检查，未发现问题</text>
+<!-- Primary flow and per-issue routing. -->
+<path class="line" d="M179 157H204" marker-end="url(#end)"/>
+<path class="line" d="M359 157H430"/>
+<text class="edge" x="395" y="144">发现问题</text>
+<path class="line" d="M430 157V101Q430 93 438 93H474" marker-end="url(#end)"/>
+<path class="line" d="M430 157V213Q430 221 438 221H474" marker-end="url(#end)"/>
+<circle cx="430" cy="157" r="3.5" fill="#587087"/>
+<path class="line" d="M646 93H674Q682 93 682 101V157M646 221H674Q682 221 682 213V157M682 157H709" marker-end="url(#end)"/>
+<path class="line" d="M864 157H949" marker-end="url(#end)"/><text class="edge" x="906" y="144">全部通过</text>
+<!-- Return only the failing items to the point where fixes are assigned. -->
+<path class="secondary" d="M788 192V274Q788 282 780 282H403Q395 282 395 274V160" marker-end="url(#back)"/>
+<text class="edge" x="591" y="303">未通过的项目返回修复</text>
+<g><rect x="10" y="122" width="169" height="70" rx="7" fill="#ffffff" stroke="#a9b4bf" stroke-width="1.4"/><text x="94.5" y="156" class="node" fill="#202b36">给 AI 一条提示词</text><text x="94.5" y="177" class="sub">说明要验什么</text></g><g><rect x="209" y="122" width="150" height="70" rx="7" fill="#ffffff" stroke="#a9b4bf" stroke-width="1.4"/><text x="284" y="156" class="node" fill="#202b36">AI 自查</text><text x="284" y="177" class="sub">列用例，逐项检查</text></g><g><rect x="478" y="60" width="168" height="66" rx="7" fill="#edf4fa" stroke="#7195b3" stroke-width="1.4"/><text x="562" y="92" class="node" fill="#234f73">AI 自行修复</text><text x="562" y="113" class="sub">有明确修法的问题</text></g><g><rect x="478" y="188" width="168" height="66" rx="7" fill="#fbf1e9" stroke="#bd8b68" stroke-width="1.4"/><text x="562" y="220" class="node" fill="#794627">人工修复</text><text x="562" y="241" class="sub">需设计师或开发处理</text></g><g><rect x="714" y="122" width="150" height="70" rx="7" fill="#ffffff" stroke="#a9b4bf" stroke-width="1.4"/><text x="789" y="156" class="node" fill="#202b36">逐项复测</text><text x="789" y="177" class="sub">重走原来的操作</text></g><g><rect x="953" y="122" width="114" height="70" rx="35" fill="#edf4ef" stroke="#759b82" stroke-width="1.4"/><text x="1010" y="156" class="node" fill="#315a41">QA 通过</text><text x="1010" y="177" class="sub">本轮结束</text></g></svg>
